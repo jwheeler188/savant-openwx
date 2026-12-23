@@ -1,6 +1,6 @@
 # Savant OpenWx — User Manual
 
-**Version 2.0.2** · Weather, forecast and severe-weather alerts for Savant, as plain states you can show on custom screens and use in triggers.
+**Version 2.0.3** · Weather, forecast and severe-weather alerts for Savant, as plain states you can show on custom screens and use in triggers.
 
 *Savant OpenWx is an independent community project. It is not affiliated with, endorsed by, or supported by Savant Systems, Inc. "Savant" is a trademark of Savant Systems, Inc. Released under the MIT License.*
 

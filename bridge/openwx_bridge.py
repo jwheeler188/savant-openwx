@@ -43,7 +43,7 @@ from collections import Counter
 from datetime import datetime
 from pathlib import Path
 
-VERSION = "2.0.2"
+VERSION = "2.0.3"
 log = logging.getLogger("wxbridge")
 
 # --------------------------------------------------------------------------
@@ -584,6 +584,7 @@ def sun_times(day, lat, lon, zenith=90.833):
     zenith 90.833 = sunrise/sunset, 96 = civil twilight. Returns (None, None) during polar day/night."""
     n = day.timetuple().tm_yday
     lng_hour = lon / 15.0
+    noon = 12 - lng_hour  # solar noon, in hours from 00:00 UTC on the date
     out = []
     for rising in (True, False):
         t = n + ((6 if rising else 18) - lng_hour) / 24
@@ -597,7 +598,9 @@ def sun_times(day, lat, lon, zenith=90.833):
         if not -1 <= cos_h <= 1:
             return None, None
         h = (360 - math.degrees(math.acos(cos_h)) if rising else math.degrees(math.acos(cos_h))) / 15
-        ut = (h + ra - 0.06571 * t - 6.622 - lng_hour) % 24
+        ut = h + ra - 0.06571 * t - 6.622 - lng_hour
+        # Keep the event within 12 h of the day's own noon: a US summer sunset falls after 00:00 UTC, on the next date.
+        ut = noon - 12 + (ut - noon + 12) % 24
         out.append(datetime(day.year, day.month, day.day, tzinfo=timezone.utc) + timedelta(hours=ut))
     return out[0], out[1]
 

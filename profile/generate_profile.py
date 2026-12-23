@@ -130,6 +130,7 @@ HEAD = f"""<?xml version="1.0" encoding="UTF-8"?>
         All weather states are listed in STATES.md. Gate weather automations on SYS_ONLINE = 1.
 
         ====================== Change Log ==================
+        Version: 2.0.3 Change: Version number only, to match the bridge, which fixes the calculated sunset date.
         Version: 2.0.2 Change: Import fix. The profile, Documentation tab page and icon now sit side by side in profile/blueprint-import, which is where Blueprint looks for them; 2.0.1's subfolders gave a fresh import no icon and no Documentation tab.
         Version: 2.0.1 Change: Shipped in Blueprint's import layout (blueprint-import folder) so the user manual (Documentation tab) and component icon import with the profile.
         Version: 2.0.0 Change: First public release. Savant connection on port 2350.

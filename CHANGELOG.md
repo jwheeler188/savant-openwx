@@ -1,5 +1,10 @@
 # Changelog
 
+## 2.0.3
+
+- Fixed the calculated sun times, used when the US Naval Observatory can't be reached. A sunset or dusk after 00:00 UTC, which is most of the year in much of the US, was given the wrong date, so the whole day read as night. Times from the Naval Observatory were never affected.
+- No state or profile changes apart from the version number. Reinstall the bridge to get the fix; re-importing the profile is optional.
+
 ## 2.0.2
 
 2.0.1 was not released; its changes are included here.
